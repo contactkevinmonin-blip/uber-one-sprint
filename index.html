@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uber Eats x Uber One</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone-shell">
+    <!-- Barre d'etat mobile -->
+    <div class="status-bar" id="phone-status-bar">
+      <span>09:41</span>
+      <div class="dynamic-island" aria-hidden="true"></div>
+      <div class="status-icons" aria-hidden="true">
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><rect x="0" y="6" width="2.5" height="4" rx="0.5"/><rect x="3.8" y="4" width="2.5" height="6" rx="0.5"/><rect x="7.6" y="2" width="2.5" height="8" rx="0.5"/><rect x="11.4" y="0" width="2.5" height="10" rx="0.5"/></svg>
+        <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="14.8" height="8.8" rx="2"/><rect x="2" y="2" width="10" height="6" rx="1" fill="currentColor"/><path d="M16.5 3.5v3" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <!-- Zone scrollable edge-to-edge -->
+    <main class="app-scroll">
+      <!-- VUE 0 : ACCUEIL UBER EATS -->
+      <section id="view-eats" class="view active">
+        <div class="eats-header">
+          <div class="eats-logo">Uber <span>Eats</span></div>
+          <div class="address-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+            <span>Paris 11e</span>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <div class="search-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span>Plats, courses, restaurants...</span>
+          </div>
+        </div>
+
+        <div class="cats-row">
+          <div class="cat-chip">
+            <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><path d="M4 11h16c0-4-3.5-6-8-6s-8 2-8 6zM3 14h18M5 17h14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg></div>
+            <span>Burgers</span>
+          </div>
+          <div class="cat-chip">
+            <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><path d="M12 3l9 16H3L12 3z"/><circle cx="12" cy="13" r="1.5" fill="#000"/></svg></div>
+            <span>Pizzas</span>
+          </div>
+          <div class="cat-chip">
+            <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="#C59B3B"/></svg></div>
+            <span>Sushis</span>
+          </div>
+          <div class="cat-chip">
+            <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9zM16 10h2a2 2 0 0 1 0 4h-2"/></svg></div>
+            <span>Cafés</span>
+          </div>
+          <div class="cat-chip">
+            <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06C167" stroke-width="1.8"><path d="M6 7h15l-1.5 9h-12L6 7zM6 7L5 4H2"/></svg></div>
+            <span>Courses</span>
+          </div>
+        </div>
+
+        <div class="uber-one-banner" onclick="switchView('onboarding')">
+          <div class="banner-row">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="12" stroke="#C59B3B" stroke-width="2.4"/>
+                <path d="M14.5 8V20M14.5 8L11 11" stroke="#C59B3B" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <strong style="font-family: var(--font-display); font-size: 0.95rem;">Uber One</strong>
+            </div>
+            <span class="tag-gold">Nouveau</span>
+          </div>
+          <p style="font-size: 0.95rem; font-weight: 700; margin-bottom: 4px;">0 € de livraison et crédits trajets, selon votre rythme.</p>
+          <p style="font-size: 0.78rem; color: var(--text-muted-dark); margin-bottom: 12px;">Répondez à 3 questions pour débloquer votre formule personnalisée à 5,99 €/mois.</p>
+          <div class="btn btn-gold" style="padding: 10px;">Trouver mon offre</div>
+        </div>
+
+        <div class="section-band"></div>
+
+        <div class="pad" style="padding-bottom: 6px;">
+          <h3 style="font-size: 1.05rem;">Populaires autour de vous</h3>
+        </div>
+        <div id="eats-feed"></div>
+      </section>
+
+      <!-- VUE 1 : ONBOARDING & QUIZZ (Hero plein ecran + liste native) -->
+      <section id="view-onboarding" class="view">
+        <div class="dark-hero">
+          <div class="hero-brand-line">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="12" stroke="#C59B3B" stroke-width="2.4"/>
+              <path d="M14.5 8V20M14.5 8L11 11" stroke="#C59B3B" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Uber One</span>
+          </div>
+          <h2>Votre formule sur-mesure en 3 questions.</h2>
+          <p>5,99 €/mois (ou 59,99 €/an), tarif unique transparent et sans engagement.</p>
+
+          <div class="perks-strip">
+            <div class="perk-mini">
+              <strong>0 € livraison</strong>
+              <span>Eats et Courses éligibles</span>
+            </div>
+            <div class="perk-mini">
+              <strong>5 % trajets</strong>
+              <span>En crédits Uber Cash</span>
+            </div>
+            <div class="perk-mini">
+              <strong>Sans engagement</strong>
+              <span>Adapté à votre profil</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-wrap" id="quiz-box">
+          <div class="quiz-steps" id="quiz-steps">
+            <div class="quiz-seg done"></div>
+            <div class="quiz-seg"></div>
+            <div class="quiz-seg"></div>
+          </div>
+          <div id="quiz-content"></div>
+        </div>
+      </section>
+
+      <!-- VUE 2 : OFFRE PERSONNALISEE (5.99) -->
+      <section id="view-offers" class="view">
+        <div class="pad" style="padding-bottom: 10px;">
+          <h2 style="font-size: 1.35rem; margin-bottom: 4px;">Votre offre personnalisée</h2>
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;">5,99 €/mois (ou 59,99 €/an), sans surcoût ni engagement.</p>
+
+          <div class="seg-control" role="group" aria-label="Choisir un persona">
+            <button class="persona-btn" data-persona="curieux">Curieux</button>
+            <button class="persona-btn" data-persona="gros">Mangeur</button>
+            <button class="persona-btn active" data-persona="rationnel">Rationnel</button>
+            <button class="persona-btn" data-persona="trajet">Trajet</button>
+          </div>
+
+          <div class="pass-card" id="custom-plan-card"></div>
+        </div>
+      </section>
+
+      <!-- VUE 3 : DASHBOARD RENTABILITÉ -->
+      <section id="view-dashboard" class="view">
+        <div class="dark-hero">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-size: 0.78rem; color: var(--text-muted-dark);" id="dash-plan-name">Uber One Sérénité (5,99 €/mois)</span>
+            <span class="roi-pill pending" id="dash-status-badge">Manque 1,19 €</span>
+          </div>
+          <h2 id="dash-savings" style="font-size: 2rem;">4,80 € économisés</h2>
+          <div class="roi-bar-track">
+            <div class="roi-bar-fill" id="dash-roi-bar" style="width: 80%;"></div>
+          </div>
+          <p id="dash-roi-message" style="font-size: 0.8rem;"></p>
+        </div>
+
+        <div class="sim-row">
+          <button class="btn btn-primary" style="padding: 10px; font-size: 0.78rem;" onclick="simulateAction('eats')">+ Commande Eats</button>
+          <button class="btn btn-subtle" style="padding: 10px; font-size: 0.78rem;" onclick="simulateAction('ride')">+ Trajet Uber</button>
+        </div>
+        <div style="padding: 0 18px 14px;">
+          <button class="btn btn-subtle" style="padding: 8px; font-size: 0.75rem;" onclick="resetSimulation()">Réinitialiser la simulation</button>
+        </div>
+
+        <div class="section-band"></div>
+
+        <div class="pad" style="padding-bottom: 4px;">
+          <h3 style="font-size: 1rem;" id="dash-pill-sub">Notifications adaptatives (Le rationnel)</h3>
+        </div>
+        <div id="dash-notifs"></div>
+      </section>
+
+      <!-- VUE 4 : JEU MEMORY -->
+      <section id="view-memory" class="view">
+        <div class="pad" style="padding-bottom: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <h2 style="font-size: 1.3rem;">Memory Partenaires</h2>
+            <button class="btn btn-subtle" style="width: auto; padding: 6px 12px; font-size: 0.75rem;" onclick="initMemory()">Rejouer</button>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px;">Retrouvez les 6 paires pour débloquer un avantage offert par nos partenaires (1 partie/semaine).</p>
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+            <strong id="memory-moves">0 coups</strong>
+            <span style="color: var(--text-secondary);" id="memory-pairs">0 / 6 paires</span>
+          </div>
+        </div>
+
+        <div class="memory-grid" id="memory-grid"></div>
+
+        <div class="reward-banner hidden" id="memory-reward-box">
+          <strong style="display: block; font-size: 0.92rem; margin-bottom: 4px;" id="reward-title"></strong>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;" id="reward-desc"></p>
+          <button class="btn btn-primary" style="padding: 10px; font-size: 0.8rem;" onclick="switchView('dashboard')">Activer sur mon compte</button>
+        </div>
+
+        <div style="padding: 4px 18px 18px;">
+          <p style="font-size: 0.75rem; color: var(--text-secondary);" id="memory-reward-intro">Terminez la grille pour débloquer votre avantage ciblé (co-financé à 0 € pour Uber).</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barre de navigation mobile -->
+    <nav class="bottom-nav" aria-label="Navigation application">
+      <button class="tab-btn active" data-view="eats">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <span>Accueil</span>
+      </button>
+      <button class="tab-btn gold" data-view="onboarding">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="14" cy="14" r="11"/><path d="M14.5 8.5V19.5M14.5 8.5L11 11.5" stroke-linecap="round"/></svg>
+        <span>Quizz</span>
+      </button>
+      <button class="tab-btn" data-view="offers">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        <span>Offres</span>
+      </button>
+      <button class="tab-btn" data-view="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>
+        <span>Suivi</span>
+      </button>
+      <button class="tab-btn" data-view="memory">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+        <span>Jeu</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

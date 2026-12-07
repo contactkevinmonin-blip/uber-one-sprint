@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rocket School x Uber One : Présentation Interactive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-stage: #000000;
+      --surface-dark: #161616;
+      --border-dark: #2A2A2A;
+      --text-light: #FFFFFF;
+      --text-muted: #A6A6A6;
+      --uber-gold: #C59B3B;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-stage);
+      color: var(--text-light);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+    }
+
+    .stage {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    .slide {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    #slide-0 {
+      background-color: #F5F5F3;
+      background-image: url('slides/slide-1-right-edge.png');
+      background-position: right top;
+      background-size: 50% 100%;
+      background-repeat: no-repeat;
+    }
+
+    /* Slide 6 : iPhone centre sur fond blanc casse */
+    .slide-demo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #F6F6F6;
+      padding: 16px;
+    }
+
+    .iphone-frame {
+      width: 396px;
+      max-width: 94vw;
+      height: min(92vh, 830px);
+      border-radius: 48px;
+      border: 10px solid #121212;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      background-color: #FFFFFF;
+      position: relative;
+    }
+
+    .iphone-frame iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Controle discret en bas a droite (apparait au survol) */
+    .hud-controls {
+      position: fixed;
+      bottom: 14px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(0, 0, 0, 0.72);
+      border: 1px solid #333333;
+      padding: 5px 8px;
+      border-radius: 999px;
+      opacity: 0.22;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+
+    .hud-controls:hover {
+      opacity: 1;
+    }
+
+    .hud-btn {
+      background: transparent;
+      color: #FFFFFF;
+      border: none;
+      padding: 4px 8px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hud-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .hud-count {
+      font-size: 0.75rem;
+      color: #A6A6A6;
+      padding: 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="slide active" id="slide-0">
+      <img class="slide-img" src="slides/slide-1.png" alt="Slide 1 : Uber et Uber Eats" />
+    </section>
+
+    <section class="slide" id="slide-1">
+      <img class="slide-img" src="slides/slide-2.png" alt="Slide 2 : Uber One actuel et analyse SWOT" />
+    </section>
+
+    <section class="slide" id="slide-2">
+      <img class="slide-img" src="slides/slide-3.png" alt="Slide 3 : Fidélisation adaptative" />
+    </section>
+
+    <section class="slide" id="slide-3">
+      <img class="slide-img" src="slides/slide-4.png" alt="Slide 4 : Offres VIP, Sérénité, Dashboard et Jeu Memory" />
+    </section>
+
+    <section class="slide" id="slide-4">
+      <img class="slide-img" src="slides/slide-5.png" alt="Slide 5 : Démonstration Live" />
+    </section>
+
+    <section class="slide" id="slide-5">
+      <div class="slide-demo">
+        <div class="iphone-frame">
+          <iframe src="index.html?embed=1" title="Application Mobile Interactive Uber Eats x Uber One"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="hud-controls">
+    <button class="hud-btn" id="prev-btn" onclick="moveSlide(-1)" disabled>←</button>
+    <span class="hud-count" id="hud-count">1 / 6</span>
+    <button class="hud-btn" id="next-btn" onclick="moveSlide(1)">→</button>
+    <button class="hud-btn" onclick="toggleFullscreen()">Plein écran</button>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const hudCount = document.getElementById('hud-count');
+
+    function goSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentSlide = index;
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+      hudCount.textContent = `${index + 1} / ${slides.length}`;
+    }
+
+    function moveSlide(delta) {
+      goSlide(currentSlide + delta);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') moveSlide(1);
+      if (e.key === 'ArrowLeft') moveSlide(-1);
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    });
+  </script>
+</body>
+</html>
