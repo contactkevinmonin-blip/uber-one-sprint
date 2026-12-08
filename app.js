@@ -157,7 +157,8 @@ const state = {
   quizStep: 0,
   quizScores: { curieux: 0, gros: 0, rationnel: 0, trajet: 0 },
   savings: 4.80,
-  memory: { cards: [], flipped: [], matchedCount: 0, moves: 0, locked: false }
+  gameTokens: 1, // 1 jeton offert au depart pour tester, puis +1 par commande
+  memory: { cards: [], flipped: [], matchedCount: 0, moves: 0, locked: false, active: true }
 };
 
 function switchView(viewId) {
@@ -355,14 +356,41 @@ function renderDashboard() {
 }
 
 function simulateAction(type) {
-  state.savings += type === 'eats' ? 3.20 : 1.90;
+  if (type === 'eats') {
+    state.savings += 3.20;
+    state.gameTokens += 1;
+    updateTokenUI();
+  } else {
+    state.savings += 1.90;
+  }
   renderDashboard();
 }
 
 function resetSimulation() {
   state.savings = 4.80;
   state.activePrice = 5.99;
+  state.gameTokens = 1;
+  updateTokenUI();
   renderDashboard();
+}
+
+function updateTokenUI() {
+  const badge = document.getElementById('memory-tokens-badge');
+  const noTokenBox = document.getElementById('memory-no-token-box');
+  if (badge) {
+    badge.textContent = `${state.gameTokens} jeton${state.gameTokens > 1 ? 's' : ''} disponible${state.gameTokens > 1 ? 's' : ''}`;
+  }
+  if (noTokenBox && state.gameTokens > 0) {
+    noTokenBox.classList.add('hidden');
+  }
+}
+
+function playWithToken() {
+  if (state.gameTokens <= 0) {
+    document.getElementById('memory-no-token-box').classList.remove('hidden');
+    return;
+  }
+  initMemory();
 }
 
 function initMemory() {
@@ -370,12 +398,13 @@ function initMemory() {
     .map((item, idx) => ({ ...item, uid: idx, sort: Math.random() }))
     .sort((a, b) => a.sort - b.sort);
 
-  state.memory = { cards: deck, flipped: [], matchedCount: 0, moves: 0, locked: false };
+  state.memory = { cards: deck, flipped: [], matchedCount: 0, moves: 0, locked: false, active: state.gameTokens > 0 };
 
   document.getElementById('memory-moves').textContent = '0 coups';
   document.getElementById('memory-pairs').textContent = '0 / 6 paires';
   document.getElementById('memory-reward-box').classList.add('hidden');
   document.getElementById('memory-reward-intro').textContent = 'Terminez la grille pour débloquer votre avantage ciblé (co-financé à 0 € pour Uber).';
+  updateTokenUI();
 
   const grid = document.getElementById('memory-grid');
   grid.innerHTML = deck.map((card, index) => `
@@ -399,6 +428,10 @@ function initMemory() {
 function flipCard(index) {
   const m = state.memory;
   if (m.locked) return;
+  if (state.gameTokens <= 0 && !m.active) {
+    document.getElementById('memory-no-token-box').classList.remove('hidden');
+    return;
+  }
 
   const cardEl = document.querySelector(`.memory-card[data-index="${index}"]`);
   if (!cardEl || cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
@@ -421,6 +454,9 @@ function flipCard(index) {
       document.getElementById('memory-pairs').textContent = `${m.matchedCount} / 6 paires`;
 
       if (m.matchedCount === 6) {
+        state.gameTokens = Math.max(0, state.gameTokens - 1);
+        m.active = false;
+        updateTokenUI();
         renderMemoryReward();
       }
     } else {

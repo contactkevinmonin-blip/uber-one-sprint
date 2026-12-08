@@ -156,3 +156,11 @@
 - **Rôle :** Tu es Ethics & Retention Lead chez Uber One.
 - **Tâche :** Supprime le tarif d'entrée à 8,99 € et aligne l'ensemble du dispositif (app mobile, slides Canva 3-4-5, livrables et ROI) sur le **tarif unique transparent de 5,99 €/mois** (59,99 €/an), avec personnalisation incluse sans surcoût.
 - **Décision :** **ÉCARTÉ** (modèle 8,99 € → 5,99 €) / **VALIDÉ** (tarif unique 5,99 €/mois transparent — preuve directe de regard critique éthique pour le jury).
+
+---
+
+#### Consigne 4.2 (Itération) — Passage du Memory en mécanique « Command-to-Win » (1 commande = 1 jeton)
+- **Contexte :** Pour lier directement la gamification à la fréquence d'achat (et au ROI), le Memory passe d'une limite arbitraire « 1 partie/semaine » à un système de jetons gagnés après chaque commande (`1 commande = 1 jeton`).
+- **Rôle :** Tu es Retention & Gamification Strategist chez Uber One.
+- **Tâche :** Implémente le compteur de jetons dans l'app (`index.html`, `app.js`), ajuste le calcul du ROI dans `livrables_uber_one.md` (impact incrémental de +2 000 commandes/mois sur 10 000 membres) et mets à jour la Slide 4 sur Canva.
+- **Décision :** **VALIDÉ** (boucle d'usage directe sans coût de marge).

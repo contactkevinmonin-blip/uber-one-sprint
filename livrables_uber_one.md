@@ -42,7 +42,7 @@
 | **Détection** | Suivi des signaux par persona : inactivité J+10 (Curieux), retard > 15 min (Gros mangeur), économies < seuil à J-7 (Rationnel), 0 commande Eats après 2 trajets (Trajet-only). | Intervention proactive avant la coupe silencieuse. |
 | **Réactivation** | Notifications adaptatives éthiques + **Pause en 1 clic** (au lieu de résilier) + nudges d'usage ciblés à J-5. | Maintien dans l'écosystème sans friction ni manipulation. |
 | **Valeur perçue** | **Dashboard de rentabilité** en temps réel (jauge économies vs prix) + bilan certifié. | Supprime le doute mensuel. |
-| **Vente additionnelle (Cross-sell)** | Passerelle **Retour à la maison** (VTC → Eats/Courses sans minimum) + **Jeu Memory Partenaires** (McDonald's, Burger King, KFC, Starbucks, Domino's, Sushi Shop), limité à **1 partie/semaine**, lots **co-financés par les enseignes**. | Hausse de fréquence Eats/Courses à **0 € de coût marge pour Uber**. |
+| **Vente additionnelle (Cross-sell)** | Passerelle **Retour à la maison** (VTC → Eats/Courses sans minimum) + **Jeu Memory Partenaires (« Command-to-Win » : 1 commande = 1 jeton de jeu)** chez McDonald's, Burger King, KFC, Starbucks, Domino's, Sushi Shop, lots **co-financés par les enseignes**. | Boucle vertueuse d'usage : commander débloque un jeton, jouer débloque un avantage partenaire, à **0 € de coût marge pour Uber**. |
 
 ### 3. KPIs pilotés
 - **Taux de renouvellement** : M1 → M2 et rétention M3+ (sans brader le tarif de 5,99 €/mois).
@@ -58,9 +58,11 @@
 2. **Gain de rétention M1 → M2 grâce à la personnalisation & au suivi transparent :**
    - Hypothèse prudente : amélioration de **+15 points** du taux de renouvellement au Mois 2 (ex. passage de 65 % à 80 %, soit **+1 500 abonnés retenus**).
    - **MRR sauvé :** `1 500 × 5,99 € = +8 985 € / mois` d'abonnements récurrents, soit **+107 820 € sur 12 mois** (en supposant leur maintien sur l'année).
-3. **Effet levier sur les commandes (LTV) & coût du Memory :**
-   - Coût direct du Memory pour Uber : **0 €** (avantages produits dès 12 €–18 € d'achat co-financés par McDonald's, Burger King, KFC, Starbucks, Domino's, Sushi Shop).
-   - Chaque commande additionnelle déclenchée par le Memory ou la passerelle *Retour à la maison* augmente la marge transactionnelle (rappel brief : un membre dépense **3× plus** qu'un non-membre).
+3. **Effet levier « Command-to-Win » sur les commandes (LTV) & coût du Memory :**
+   - **Mécanique 1 commande = 1 jeton :** l'abonné gagne 1 jeton de jeu après chaque commande passée ; le jeu ne donne plus de partie gratuite sans action commerciale préalable.
+   - **Coût direct du Memory pour Uber : 0 €** (avantages produits dès 12 €–18 € d'achat co-financés par McDonald's, Burger King, KFC, Starbucks, Domino's, Sushi Shop).
+   - **Impact incrémental (hypothèse prudente) :** si **20 %** des 10 000 abonnés (`2 000 membres`) passent ne serait-ce que **+1 commande supplémentaire par mois** pour obtenir un jeton ou utiliser leur lot partenaire (avec une marge nette moyenne estimée à `3,50 €` par commande pour Uber), cela génère **`+2 000 commandes/mois` = `+7 000 € / mois` (`+84 000 € / an`)** de marge transactionnelle additionnelle, en plus des `+8 985 € / mois` de rétention d'abonnement (rappel brief : un membre dépense **3× plus** qu'un non-membre).
+   - **Total cumulé projeté (rétention + Command-to-Win) :** **`+15 985 € / mois`** soit **`+191 820 € / an`** pour 10 000 abonnés, sans brader l'abonnement.
 
 ---
 
@@ -83,7 +85,7 @@
 - **Nudge utile validé :**
   - Transparence totale sur le tableau de bord (`économies réelles vs prix payé`).
   - Bouton de résiliation ou de pause **visible et accessible en 1 clic**.
-  - Jeu Memory limité à **1 partie par semaine** (évite toute mécanique addictive).
+  - Jeu Memory lié à l'usage réel (**1 commande = 1 jeton**, zéro mécanique de casino ou d'achat de jetons).
 - **Manipulation bannie :**
   - Zéro fausse urgence (« plus que 2h ! »).
   - Zéro culpabilisation à la résiliation.

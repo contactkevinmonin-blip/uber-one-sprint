@@ -158,7 +158,7 @@
         </div>
 
         <div class="sim-row">
-          <button class="btn btn-primary" style="padding: 10px; font-size: 0.78rem;" onclick="simulateAction('eats')">+ Commande Eats</button>
+          <button class="btn btn-primary" style="padding: 10px; font-size: 0.78rem;" onclick="simulateAction('eats')">+ Commande (+1 jeton)</button>
           <button class="btn btn-subtle" style="padding: 10px; font-size: 0.78rem;" onclick="simulateAction('ride')">+ Trajet Uber</button>
         </div>
         <div style="padding: 0 18px 14px;">
@@ -178,16 +178,25 @@
         <div class="pad" style="padding-bottom: 10px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
             <h2 style="font-size: 1.3rem;">Memory Partenaires</h2>
-            <button class="btn btn-subtle" style="width: auto; padding: 6px 12px; font-size: 0.75rem;" onclick="initMemory()">Rejouer</button>
+            <span class="tag-gold" id="memory-tokens-badge">1 jeton disponible</span>
           </div>
-          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px;">Retrouvez les 6 paires pour débloquer un avantage offert par nos partenaires (1 partie/semaine).</p>
-          <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
-            <strong id="memory-moves">0 coups</strong>
-            <span style="color: var(--text-secondary);" id="memory-pairs">0 / 6 paires</span>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px;">1 commande = 1 jeton de jeu. Retrouvez les 6 paires pour débloquer un avantage co-financé.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem;">
+            <div>
+              <strong id="memory-moves">0 coups</strong>
+              <span style="color: var(--text-secondary); margin-left: 8px;" id="memory-pairs">0 / 6 paires</span>
+            </div>
+            <button class="btn btn-subtle" id="memory-replay-btn" style="width: auto; padding: 6px 12px; font-size: 0.75rem;" onclick="playWithToken()">Nouvelle partie (-1 jeton)</button>
           </div>
         </div>
 
         <div class="memory-grid" id="memory-grid"></div>
+
+        <div class="reward-banner hidden" id="memory-no-token-box" style="border-left-color: #000000; background-color: #F3F3F3;">
+          <strong style="display: block; font-size: 0.92rem; margin-bottom: 4px;">Plus de jeton disponible</strong>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">Passez une commande Uber Eats pour gagner +1 jeton et débloquer une nouvelle partie.</p>
+          <button class="btn btn-primary" style="padding: 10px; font-size: 0.8rem;" onclick="switchView('dashboard')">Simuler une commande (+1 jeton)</button>
+        </div>
 
         <div class="reward-banner hidden" id="memory-reward-box">
           <strong style="display: block; font-size: 0.92rem; margin-bottom: 4px;" id="reward-title"></strong>
