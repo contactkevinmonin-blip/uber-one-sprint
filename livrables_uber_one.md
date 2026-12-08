@@ -42,7 +42,7 @@
 | **Détection** | Suivi des signaux par persona : inactivité J+10 (Curieux), retard > 15 min (Gros mangeur), économies < seuil à J-7 (Rationnel), 0 commande Eats après 2 trajets (Trajet-only). | Intervention proactive avant la coupe silencieuse. |
 | **Réactivation** | Notifications adaptatives éthiques + **Pause en 1 clic** (au lieu de résilier) + nudges d'usage ciblés à J-5. | Maintien dans l'écosystème sans friction ni manipulation. |
 | **Valeur perçue** | **Dashboard de rentabilité** en temps réel (jauge économies vs prix) + bilan certifié. | Supprime le doute mensuel. |
-| **Vente additionnelle (Cross-sell)** | Passerelle **Retour à la maison** (VTC → Eats/Courses sans minimum) + **Jeu Memory Partenaires (« Command-to-Win » : 1 commande = 1 jeton de jeu)** chez McDonald's, Burger King, KFC, Starbucks, Domino's, Sushi Shop, lots **co-financés par les enseignes**. | Boucle vertueuse d'usage : commander débloque un jeton, jouer débloque un avantage partenaire, à **0 € de coût marge pour Uber**. |
+| **Vente additionnelle (Cross-sell)** | Passerelle **Retour à la maison** (VTC → Eats/Courses sans minimum) + **Uber One Assistant** (connecté au planning : pré-planifie les trajets VTC pour les RDV et propose 3 styles de repas 30 min avant le déjeuner, validés en 1 tap) + **Jeu Memory Partenaires (« Command-to-Win » : 1 commande = 1 jeton)** chez McDonald's, Burger King, KFC, Starbucks, Domino's, Sushi Shop, lots **co-financés par les enseignes**. | Boucle complète d'usage hebdomadaire (agenda → commande/trajet en 1 tap → jeton Memory → nouvelle commande) à **0 € de coût marge pour Uber**. |
 
 ### 3. KPIs pilotés
 - **Taux de renouvellement** : M1 → M2 et rétention M3+ (sans brader le tarif de 5,99 €/mois).

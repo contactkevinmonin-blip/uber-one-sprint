@@ -173,6 +173,71 @@
         <div id="dash-notifs"></div>
       </section>
 
+      <!-- VUE 3B : UBER ONE ASSISTANT -->
+      <section id="view-assistant" class="view">
+        <div class="dark-hero">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span class="tag-gold">Uber One Assistant</span>
+            <button id="calendar-toggle-btn" onclick="toggleCalendar()" style="background-color: #1F1F1F; color: #06C167; border: 1px solid #2B2B2B; border-radius: 999px; padding: 4px 10px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">Agenda connecté</button>
+          </div>
+          <h2>Votre semaine planifiée sans y penser.</h2>
+          <p>Trajets VTC et repas pré-sélectionnés selon votre planning, validés en 1 tap.</p>
+        </div>
+
+        <div class="assistant-notif-card" id="assistant-notif-box">
+          <div style="display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; color: #7A5A12; margin-bottom: 4px;">
+            <span>Notification J-30 min</span>
+            <span>12h00</span>
+          </div>
+          <strong style="font-size: 0.9rem; display: block; margin-bottom: 3px;">Pause déjeuner à 12h30 détectée</strong>
+          <p style="font-size: 0.8rem; color: var(--text-secondary);" id="assistant-notif-desc">Choisissez votre style de repas en 1 tap pour une livraison pile à 12h30 (0 € frais) :</p>
+
+          <div class="meal-choices" id="assistant-meal-choices">
+            <button class="meal-choice-btn" onclick="orderAssistantMeal('Burger rapide (Burger King)')">
+              <span><strong>Burger rapide</strong> : Burger King</span>
+              <span style="font-weight: 700; color: #047840;">1 tap</span>
+            </button>
+            <button class="meal-choice-btn" onclick="orderAssistantMeal('Sushis frais (Sushi Shop)')">
+              <span><strong>Sushis frais</strong> : Sushi Shop</span>
+              <span style="font-weight: 700; color: #047840;">1 tap</span>
+            </button>
+            <button class="meal-choice-btn" onclick="orderAssistantMeal('Menu classique (McDonald\'s)')">
+              <span><strong>Classique</strong> : McDonald's</span>
+              <span style="font-weight: 700; color: #047840;">1 tap</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-band"></div>
+
+        <div class="pad" style="padding-bottom: 4px;">
+          <h3 style="font-size: 1rem;">Planning de la semaine</h3>
+        </div>
+        <div id="assistant-agenda-list">
+          <div class="agenda-row">
+            <div>
+              <strong style="font-size: 0.84rem; display: block;">Mar. 12h30 : Pause déjeuner</strong>
+              <span style="font-size: 0.75rem; color: var(--text-secondary);" id="agenda-lunch-status">Pré-sélection Eats prête à 12h00</span>
+            </div>
+            <span class="roi-pill positive" id="agenda-lunch-pill">Auto 30m</span>
+          </div>
+          <div class="agenda-row">
+            <div>
+              <strong style="font-size: 0.84rem; display: block;">Mar. 14h30 : RDV Client Opéra</strong>
+              <span style="font-size: 0.75rem; color: var(--text-secondary);" id="agenda-ride-status">Départ VTC conseillé à 14h05</span>
+            </div>
+            <button class="agenda-action-btn" id="agenda-ride-btn" onclick="bookAssistantRide()">Prévoir VTC</button>
+          </div>
+          <div class="agenda-row">
+            <div>
+              <strong style="font-size: 0.84rem; display: block;">Jeu. 19h30 : Retour Gare de Lyon</strong>
+              <span style="font-size: 0.75rem; color: var(--text-secondary);">Trajet VTC + dîner synchronisés</span>
+            </div>
+            <span class="badge-standard">Planifié</span>
+          </div>
+        </div>
+      </section>
+
       <!-- VUE 4 : JEU MEMORY -->
       <section id="view-memory" class="view">
         <div class="pad" style="padding-bottom: 10px;">
@@ -223,6 +288,10 @@
       <button class="tab-btn" data-view="offers">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
         <span>Offres</span>
+      </button>
+      <button class="tab-btn gold" data-view="assistant">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Assistant</span>
       </button>
       <button class="tab-btn" data-view="dashboard">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>

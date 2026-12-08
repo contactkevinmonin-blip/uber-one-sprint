@@ -171,7 +171,7 @@ function switchView(viewId) {
 
   const statusBar = document.getElementById('phone-status-bar');
   if (statusBar) {
-    statusBar.classList.toggle('dark', viewId === 'onboarding' || viewId === 'dashboard');
+    statusBar.classList.toggle('dark', viewId === 'onboarding' || viewId === 'dashboard' || viewId === 'assistant');
   }
 
   const scrollArea = document.querySelector('.app-scroll');
@@ -476,6 +476,49 @@ function renderMemoryReward() {
   document.getElementById('reward-title').textContent = p.memoryReward.title;
   document.getElementById('reward-desc').textContent = p.memoryReward.desc;
   document.getElementById('memory-reward-box').classList.remove('hidden');
+}
+
+// Uber One Assistant (Planning & Commande 1 tap)
+let calendarConnected = true;
+
+function toggleCalendar() {
+  calendarConnected = !calendarConnected;
+  const btn = document.getElementById('calendar-toggle-btn');
+  if (!btn) return;
+  btn.textContent = calendarConnected ? 'Agenda connecté' : 'Agenda en pause';
+  btn.style.color = calendarConnected ? '#06C167' : '#A6A6A6';
+}
+
+function orderAssistantMeal(mealLabel) {
+  state.savings += 3.20;
+  state.gameTokens += 1;
+  updateTokenUI();
+  renderDashboard();
+
+  const desc = document.getElementById('assistant-notif-desc');
+  const choices = document.getElementById('assistant-meal-choices');
+  const lunchStatus = document.getElementById('agenda-lunch-status');
+  const lunchPill = document.getElementById('agenda-lunch-pill');
+
+  if (desc) desc.textContent = `Commande validée : ${mealLabel}. Arrivée prévue à 12h30 (+3,20 € économisés, +1 jeton Memory).`;
+  if (choices) {
+    choices.innerHTML = `<button class="btn btn-primary" style="padding: 9px; font-size: 0.8rem;" onclick="switchView('memory')">Jouer au Memory (1 jeton gagné)</button>`;
+  }
+  if (lunchStatus) lunchStatus.textContent = `Livraison programmée : ${mealLabel}`;
+  if (lunchPill) lunchPill.textContent = 'Confirmé';
+}
+
+function bookAssistantRide() {
+  state.savings += 1.90;
+  renderDashboard();
+
+  const rideStatus = document.getElementById('agenda-ride-status');
+  const rideBtn = document.getElementById('agenda-ride-btn');
+  if (rideStatus) rideStatus.textContent = 'VTC réservé pour 14h05 (+1,90 € économisés)';
+  if (rideBtn) {
+    rideBtn.textContent = 'Réservé';
+    rideBtn.disabled = true;
+  }
 }
 
 if (new URLSearchParams(window.location.search).get('embed') === '1') {

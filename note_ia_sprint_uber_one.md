@@ -164,3 +164,11 @@
 - **Rôle :** Tu es Retention & Gamification Strategist chez Uber One.
 - **Tâche :** Implémente le compteur de jetons dans l'app (`index.html`, `app.js`), ajuste le calcul du ROI dans `livrables_uber_one.md` (impact incrémental de +2 000 commandes/mois sur 10 000 membres) et mets à jour la Slide 4 sur Canva.
 - **Décision :** **VALIDÉ** (boucle d'usage directe sans coût de marge).
+
+---
+
+#### Consigne 4.3 (Itération) — Ajout d'Uber One Assistant (planification agenda & commande en 1 tap)
+- **Contexte :** Pour supprimer la friction de décision et créer une habitude hebdomadaire sur les repas et les trajets, l'équipe ajoute **Uber One Assistant** : connexion opt-in à l'agenda, pré-planification des trajets VTC avant les RDV et notification 30 min avant le déjeuner avec 3 styles de repas pré-sélectionnés à valider en 1 tap.
+- **Rôle :** Tu es AI Product Manager chez Uber One.
+- **Tâche :** Intègre l'onglet **Assistant** dans le simulateur téléphone (`index.html`, `styles.css`, `app.js`) connecté au compteur de rentabilité et aux jetons Memory, et mets à jour les livrables.
+- **Décision :** **VALIDÉ** (ancrage fort sur le thème IA Sprint et 100 % éthique : aucune commande sans validation manuelle).
