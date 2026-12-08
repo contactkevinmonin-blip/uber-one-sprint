@@ -172,3 +172,11 @@
 - **Rôle :** Tu es AI Product Manager chez Uber One.
 - **Tâche :** Intègre l'onglet **Assistant** dans le simulateur téléphone (`index.html`, `styles.css`, `app.js`) connecté au compteur de rentabilité et aux jetons Memory, et mets à jour les livrables.
 - **Décision :** **VALIDÉ** (ancrage fort sur le thème IA Sprint et 100 % éthique : aucune commande sans validation manuelle).
+
+---
+
+#### Consigne 4.4 (Itération) — Flux réaliste d'autorisation calendrier (Modale iOS + Réglages système + Import `.ics`)
+- **Contexte :** Pour que la démonstration d'Uber One Assistant soit crédible devant le jury, l'accès à l'agenda doit suivre le parcours réel d'un smartphone (demande d'autorisation système, écran Réglages > Uber Eats > Calendrier avec switch ON/OFF, et possibilité d'importer un vrai fichier `.ics`).
+- **Rôle :** Tu es Lead Mobile Engineer (iOS / Web) chez Uber.
+- **Tâche :** Ajoute la modale de permission calendrier iOS, l'écran Réglages système interactif et le lecteur `.ics` dans l'onglet Assistant.
+- **Décision :** **VALIDÉ**.

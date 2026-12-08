@@ -478,15 +478,81 @@ function renderMemoryReward() {
   document.getElementById('memory-reward-box').classList.remove('hidden');
 }
 
-// Uber One Assistant (Planning & Commande 1 tap)
-let calendarConnected = true;
+// Uber One Assistant (Permission Calendrier iOS + Réglages + Import .ics + Commande 1 tap)
+let calendarConnected = false;
+let showingSettings = false;
 
-function toggleCalendar() {
+function renderAssistantState() {
+  const connectPanel = document.getElementById('assistant-connect-panel');
+  const settingsPanel = document.getElementById('assistant-settings-panel');
+  const activePanel = document.getElementById('assistant-active-panel');
+  const badgeBtn = document.getElementById('calendar-toggle-btn');
+  const iosSwitch = document.getElementById('ios-cal-switch');
+
+  if (!connectPanel || !settingsPanel || !activePanel) return;
+
+  connectPanel.style.display = !showingSettings && !calendarConnected ? 'block' : 'none';
+  settingsPanel.style.display = showingSettings ? 'block' : 'none';
+  activePanel.style.display = !showingSettings && calendarConnected ? 'block' : 'none';
+
+  if (iosSwitch) iosSwitch.classList.toggle('on', calendarConnected);
+  if (badgeBtn) {
+    badgeBtn.textContent = calendarConnected ? 'Agenda connecté' : 'Réglages accès';
+    badgeBtn.style.color = calendarConnected ? '#06C167' : '#A6A6A6';
+  }
+}
+
+function requestCalendarPermission() {
+  document.getElementById('ios-calendar-modal').classList.remove('hidden');
+}
+
+function handleCalendarDecision(allowed) {
+  document.getElementById('ios-calendar-modal').classList.add('hidden');
+  if (allowed) {
+    calendarConnected = true;
+    showingSettings = false;
+    renderAssistantState();
+  } else {
+    openAssistantSettings();
+  }
+}
+
+function openAssistantSettings() {
+  showingSettings = true;
+  renderAssistantState();
+}
+
+function closeAssistantSettings() {
+  showingSettings = false;
+  renderAssistantState();
+}
+
+function toggleCalendarSwitch() {
   calendarConnected = !calendarConnected;
-  const btn = document.getElementById('calendar-toggle-btn');
-  if (!btn) return;
-  btn.textContent = calendarConnected ? 'Agenda connecté' : 'Agenda en pause';
-  btn.style.color = calendarConnected ? '#06C167' : '#A6A6A6';
+  renderAssistantState();
+}
+
+function importIcsFile(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = String(reader.result || '');
+    const summaries = [...text.matchAll(/SUMMARY:(.+)/g)].map(m => m[1].trim()).slice(0, 3);
+    const listEl = document.getElementById('assistant-agenda-list');
+    if (summaries.length > 0 && listEl) {
+      listEl.innerHTML = summaries.map(title => `
+        <div class="agenda-row">
+          <div>
+            <strong style="font-size: 0.84rem; display: block;">${title}</strong>
+            <span style="font-size: 0.75rem; color: var(--text-secondary);">Importé depuis ${file.name}</span>
+          </div>
+          <button class="agenda-action-btn" onclick="bookAssistantRide()">Prévoir VTC</button>
+        </div>
+      `).join('');
+    }
+  };
+  reader.readAsText(file);
 }
 
 function orderAssistantMeal(mealLabel) {
@@ -529,4 +595,5 @@ renderEatsFeed();
 renderQuiz();
 renderCustomOffer();
 renderDashboard();
+renderAssistantState();
 initMemory();

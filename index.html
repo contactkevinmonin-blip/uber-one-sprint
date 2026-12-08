@@ -178,62 +178,100 @@
         <div class="dark-hero">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
             <span class="tag-gold">Uber One Assistant</span>
-            <button id="calendar-toggle-btn" onclick="toggleCalendar()" style="background-color: #1F1F1F; color: #06C167; border: 1px solid #2B2B2B; border-radius: 999px; padding: 4px 10px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">Agenda connecté</button>
+            <button id="calendar-toggle-btn" onclick="openAssistantSettings()" style="background-color: #1F1F1F; color: #A6A6A6; border: 1px solid #2B2B2B; border-radius: 999px; padding: 4px 10px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">Réglages accès</button>
           </div>
           <h2>Votre semaine planifiée sans y penser.</h2>
-          <p>Trajets VTC et repas pré-sélectionnés selon votre planning, validés en 1 tap.</p>
+          <p>Connecté à votre calendrier téléphone pour prévoir vos trajets et repas 30 min avant.</p>
         </div>
 
-        <div class="assistant-notif-card" id="assistant-notif-box">
-          <div style="display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; color: #7A5A12; margin-bottom: 4px;">
-            <span>Notification J-30 min</span>
-            <span>12h00</span>
-          </div>
-          <strong style="font-size: 0.9rem; display: block; margin-bottom: 3px;">Pause déjeuner à 12h30 détectée</strong>
-          <p style="font-size: 0.8rem; color: var(--text-secondary);" id="assistant-notif-desc">Choisissez votre style de repas en 1 tap pour une livraison pile à 12h30 (0 € frais) :</p>
+        <!-- ETAT 1 : DEMANDE D'AUTORISATION -->
+        <div id="assistant-connect-panel" class="pad">
+          <h3 style="font-size: 1.05rem; margin-bottom: 6px;">Connectez votre agenda</h3>
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;">
+            Autorisez Uber Eats à lire vos créneaux (Apple Calendar / Google Calendar) pour détecter vos RDV et pauses déjeuner. Aucune commande n'est passée sans votre validation.
+          </p>
+          <button class="btn btn-primary" onclick="requestCalendarPermission()">Autoriser l'accès au calendrier</button>
+          <button class="btn btn-subtle" style="margin-top: 8px;" onclick="openAssistantSettings()">Ouvrir Réglages &gt; Uber Eats</button>
+        </div>
 
-          <div class="meal-choices" id="assistant-meal-choices">
-            <button class="meal-choice-btn" onclick="orderAssistantMeal('Burger rapide (Burger King)')">
-              <span><strong>Burger rapide</strong> : Burger King</span>
-              <span style="font-weight: 700; color: #047840;">1 tap</span>
-            </button>
-            <button class="meal-choice-btn" onclick="orderAssistantMeal('Sushis frais (Sushi Shop)')">
-              <span><strong>Sushis frais</strong> : Sushi Shop</span>
-              <span style="font-weight: 700; color: #047840;">1 tap</span>
-            </button>
-            <button class="meal-choice-btn" onclick="orderAssistantMeal('Menu classique (McDonald\'s)')">
-              <span><strong>Classique</strong> : McDonald's</span>
-              <span style="font-weight: 700; color: #047840;">1 tap</span>
-            </button>
+        <!-- ETAT 2 : ECRAN REGLAGES SYSTEME TELEPHONE -->
+        <div id="assistant-settings-panel" style="display: none; background-color: #F2F2F7; min-height: 460px;">
+          <div style="padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; background-color: #FFFFFF; border-bottom: 1px solid var(--divider);">
+            <button onclick="closeAssistantSettings()" style="background: none; border: none; color: #007AFF; font-weight: 600; font-size: 0.85rem; cursor: pointer;">Retour</button>
+            <strong style="font-size: 0.9rem;">Réglages : Uber Eats</strong>
+            <span style="width: 44px;"></span>
+          </div>
+
+          <div style="padding: 18px 16px 8px; font-size: 0.72rem; font-weight: 700; color: #6E6E73;">AUTORISER UBER EATS À ACCÉDER À</div>
+          <div class="ios-settings-row">
+            <div>
+              <strong style="font-size: 0.9rem; display: block;">Calendrier (Lecture seule)</strong>
+              <span style="font-size: 0.75rem; color: var(--text-secondary);">Détection des RDV et pauses repas</span>
+            </div>
+            <button class="ios-switch" id="ios-cal-switch" aria-label="Activer l'accès calendrier" onclick="toggleCalendarSwitch()"></button>
+          </div>
+          <div style="padding: 10px 16px; font-size: 0.75rem; color: #6E6E73;">
+            Vous gardez le contrôle : l'Assistant envoie uniquement des notifications de proposition 30 min avant vos créneaux.
           </div>
         </div>
 
-        <div class="section-band"></div>
+        <!-- ETAT 3 : AGENDA CONNECTE + NOTIF J-30 MIN -->
+        <div id="assistant-active-panel" style="display: none;">
+          <div class="assistant-notif-card" id="assistant-notif-box">
+            <div style="display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; color: #7A5A12; margin-bottom: 4px;">
+              <span>Notification J-30 min</span>
+              <span>12h00</span>
+            </div>
+            <strong style="font-size: 0.9rem; display: block; margin-bottom: 3px;">Pause déjeuner à 12h30 détectée</strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);" id="assistant-notif-desc">Choisissez votre style de repas en 1 tap pour une livraison pile à 12h30 (0 € frais) :</p>
 
-        <div class="pad" style="padding-bottom: 4px;">
-          <h3 style="font-size: 1rem;">Planning de la semaine</h3>
-        </div>
-        <div id="assistant-agenda-list">
-          <div class="agenda-row">
-            <div>
-              <strong style="font-size: 0.84rem; display: block;">Mar. 12h30 : Pause déjeuner</strong>
-              <span style="font-size: 0.75rem; color: var(--text-secondary);" id="agenda-lunch-status">Pré-sélection Eats prête à 12h00</span>
+            <div class="meal-choices" id="assistant-meal-choices">
+              <button class="meal-choice-btn" onclick="orderAssistantMeal('Burger rapide (Burger King)')">
+                <span><strong>Burger rapide</strong> : Burger King</span>
+                <span style="font-weight: 700; color: #047840;">1 tap</span>
+              </button>
+              <button class="meal-choice-btn" onclick="orderAssistantMeal('Sushis frais (Sushi Shop)')">
+                <span><strong>Sushis frais</strong> : Sushi Shop</span>
+                <span style="font-weight: 700; color: #047840;">1 tap</span>
+              </button>
+              <button class="meal-choice-btn" onclick="orderAssistantMeal('Menu classique (McDonald\'s)')">
+                <span><strong>Classique</strong> : McDonald's</span>
+                <span style="font-weight: 700; color: #047840;">1 tap</span>
+              </button>
             </div>
-            <span class="roi-pill positive" id="agenda-lunch-pill">Auto 30m</span>
           </div>
-          <div class="agenda-row">
-            <div>
-              <strong style="font-size: 0.84rem; display: block;">Mar. 14h30 : RDV Client Opéra</strong>
-              <span style="font-size: 0.75rem; color: var(--text-secondary);" id="agenda-ride-status">Départ VTC conseillé à 14h05</span>
-            </div>
-            <button class="agenda-action-btn" id="agenda-ride-btn" onclick="bookAssistantRide()">Prévoir VTC</button>
+
+          <div class="section-band"></div>
+
+          <div class="pad" style="padding-bottom: 4px; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="font-size: 1rem;">Planning synchronisé</h3>
+            <label style="font-size: 0.72rem; font-weight: 700; color: #047840; cursor: pointer;">
+              + Importer .ics
+              <input type="file" accept=".ics" style="display: none;" onchange="importIcsFile(event)" />
+            </label>
           </div>
-          <div class="agenda-row">
-            <div>
-              <strong style="font-size: 0.84rem; display: block;">Jeu. 19h30 : Retour Gare de Lyon</strong>
-              <span style="font-size: 0.75rem; color: var(--text-secondary);">Trajet VTC + dîner synchronisés</span>
+          <div id="assistant-agenda-list">
+            <div class="agenda-row">
+              <div>
+                <strong style="font-size: 0.84rem; display: block;">Mar. 12h30 : Pause déjeuner</strong>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);" id="agenda-lunch-status">Pré-sélection Eats prête à 12h00</span>
+              </div>
+              <span class="roi-pill positive" id="agenda-lunch-pill">Auto 30m</span>
             </div>
-            <span class="badge-standard">Planifié</span>
+            <div class="agenda-row">
+              <div>
+                <strong style="font-size: 0.84rem; display: block;">Mar. 14h30 : RDV Client Opéra</strong>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);" id="agenda-ride-status">Départ VTC conseillé à 14h05</span>
+              </div>
+              <button class="agenda-action-btn" id="agenda-ride-btn" onclick="bookAssistantRide()">Prévoir VTC</button>
+            </div>
+            <div class="agenda-row">
+              <div>
+                <strong style="font-size: 0.84rem; display: block;">Jeu. 19h30 : Retour Gare de Lyon</strong>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);">Trajet VTC + dîner synchronisés</span>
+              </div>
+              <span class="badge-standard">Planifié</span>
+            </div>
           </div>
         </div>
       </section>
@@ -302,6 +340,19 @@
         <span>Jeu</span>
       </button>
     </nav>
+    <!-- Modale Permission Calendrier iOS -->
+    <div class="ios-modal-backdrop hidden" id="ios-calendar-modal" role="dialog" aria-modal="true">
+      <div class="ios-alert">
+        <div class="ios-alert-body">
+          <h4>« Uber Eats » souhaite accéder à votre calendrier</h4>
+          <p>Permet à Uber One Assistant de planifier vos trajets VTC et repas 30 min avant vos créneaux.</p>
+        </div>
+        <div class="ios-alert-actions">
+          <button class="ios-alert-btn" onclick="handleCalendarDecision(false)">Ne pas autoriser</button>
+          <button class="ios-alert-btn bold" onclick="handleCalendarDecision(true)">Autoriser</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
