@@ -171,7 +171,7 @@ function switchView(viewId) {
 
   const statusBar = document.getElementById('phone-status-bar');
   if (statusBar) {
-    statusBar.classList.toggle('dark', viewId === 'onboarding' || viewId === 'dashboard' || viewId === 'assistant');
+    statusBar.classList.toggle('dark', viewId === 'offers' || viewId === 'dashboard' || viewId === 'assistant');
   }
 
   const scrollArea = document.querySelector('.app-scroll');
@@ -237,11 +237,10 @@ function renderQuiz() {
     const p = PERSONAS[winner];
 
     container.innerHTML = `
-      <span class="tag-gold" style="margin-bottom: 10px; display: inline-block;">Profil qualifié</span>
-      <h3 class="quiz-question" style="margin-bottom: 6px;">${p.label} : ${p.planName}</h3>
-      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">${p.why}</p>
-      <button class="btn btn-primary" style="margin-bottom: 8px;" onclick="switchView('offers')">Voir mon offre à 5,99 €/mois</button>
-      <button class="btn btn-subtle" onclick="restartQuiz()">Refaire le quizz</button>
+      <span class="tag-gold" style="margin-bottom: 8px; display: inline-block;">Profil qualifié</span>
+      <h3 class="quiz-question" style="margin-bottom: 4px;">${p.label} : ${p.planName}</h3>
+      <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px;">Votre carte ci-dessous a été mise à jour automatiquement.</p>
+      <button class="btn btn-subtle" style="padding: 9px; font-size: 0.8rem;" onclick="restartQuiz()">Refaire le quizz</button>
     `;
     return;
   }

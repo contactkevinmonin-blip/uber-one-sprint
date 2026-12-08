@@ -124,10 +124,22 @@
 
 ---
 
+#### Consigne 4.5 (Itération) — Application dédiée Uber One & fusion Quizz + Offre (5 onglets)
+- **Contexte :** Pour affirmer l'identité d'une application dédiée **Uber One**, le logo d'accueil passe à **Uber One** (cercle + 1 or) et le Quizz est fusionné directement dans l'onglet **Offre** afin de simplifier la navigation à 5 onglets (`Accueil`, `Offre`, `Assistant`, `Suivi`, `Jeu`).
+- **Décision :** **VALIDÉ**.
+
+---
+
 #### Consigne 3.4 (Itération) — Mise à jour des slides Canva sur le modèle 8,99 € (1er mois) → 5,99 € (renouvellement J-5)
 - **Contexte :** Suite au pivot tarifaire (suppression de l'offre de base, offre unique personnalisée à 8,99 € le 1er mois puis passage à 5,99 €/mois à J-5), il faut synchroniser les slides 3, 4 et 5 directement dans Canva (`DAHdDGeWi_I`).
 - **Rôle :** Tu es Maquettiste Canva.
 - **Tâche :** Remplace les tarifs et libellés sur les pages 3, 4 et 5 via `edit-design` puis enregistre la transaction.
+- **Décision :** **VALIDÉ**.
+
+---
+
+#### Consigne 4.5 (Itération) — Application dédiée Uber One & fusion Quizz + Offre (5 onglets)
+- **Contexte :** Pour affirmer l'identité d'une application dédiée **Uber One**, le logo d'accueil passe à **Uber One** (cercle + 1 or) et le Quizz est fusionné directement dans l'onglet **Offre** afin de simplifier la navigation à 5 onglets (`Accueil`, `Offre`, `Assistant`, `Suivi`, `Jeu`).
 - **Décision :** **VALIDÉ**.
 
 ---
@@ -179,4 +191,10 @@
 - **Contexte :** Pour que la démonstration d'Uber One Assistant soit crédible devant le jury, l'accès à l'agenda doit suivre le parcours réel d'un smartphone (demande d'autorisation système, écran Réglages > Uber Eats > Calendrier avec switch ON/OFF, et possibilité d'importer un vrai fichier `.ics`).
 - **Rôle :** Tu es Lead Mobile Engineer (iOS / Web) chez Uber.
 - **Tâche :** Ajoute la modale de permission calendrier iOS, l'écran Réglages système interactif et le lecteur `.ics` dans l'onglet Assistant.
+- **Décision :** **VALIDÉ**.
+
+---
+
+#### Consigne 4.5 (Itération) — Application dédiée Uber One & fusion Quizz + Offre (5 onglets)
+- **Contexte :** Pour affirmer l'identité d'une application dédiée **Uber One**, le logo d'accueil passe à **Uber One** (cercle + 1 or) et le Quizz est fusionné directement dans l'onglet **Offre** afin de simplifier la navigation à 5 onglets (`Accueil`, `Offre`, `Assistant`, `Suivi`, `Jeu`).
 - **Décision :** **VALIDÉ**.
