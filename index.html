@@ -11,6 +11,20 @@
 </head>
 <body>
   <div class="phone-shell">
+    <!-- Ecran de bienvenue premium Uber One -->
+    <div class="splash-overlay" id="splash-screen">
+      <div class="splash-emblem">
+        <svg width="64" height="64" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11.5" stroke="#C59B3B" stroke-width="2.6"/>
+          <path d="M16 4.5V23.5" stroke="#C59B3B" stroke-width="2.8"/>
+          <path d="M16 7.5C13.8 9.8 11.6 11.2 9.5 11.8" stroke="#C59B3B" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="splash-title">Bienvenue sur <span>Uber One</span></h1>
+      <p class="splash-sub">Repas, courses et trajets réunis dans un abonnement adapté à votre rythme.</p>
+      <button class="btn btn-gold" style="max-width: 240px;" onclick="closeSplash()">Découvrir mon espace</button>
+    </div>
+
     <!-- Barre d'etat mobile -->
     <div class="status-bar" id="phone-status-bar">
       <span>09:41</span>
