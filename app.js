@@ -339,8 +339,9 @@ function renderDashboard() {
     <div class="notif-row">
       <div class="notif-icon-box">
         <svg width="16" height="16" viewBox="0 0 28 28" fill="none">
-          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.4"/>
-          <path d="M14.5 8.5V19.5M14.5 8.5L11 11.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="2.8"/>
+          <path d="M16 4.5V23.5" stroke="currentColor" stroke-width="3"/>
+          <path d="M16 7.5C13.8 9.8 11.6 11.2 9.5 11.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
         </svg>
       </div>
       <div style="flex: 1;">
@@ -411,8 +412,9 @@ function initMemory() {
       <div class="memory-card-inner">
         <div class="memory-face memory-front">
           <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-            <circle cx="14" cy="14" r="11" stroke="#C59B3B" stroke-width="2"/>
-            <path d="M14.5 8V20M14.5 8L11 11" stroke="#C59B3B" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="11.5" stroke="#C59B3B" stroke-width="2.8"/>
+            <path d="M16 4.5V23.5" stroke="#C59B3B" stroke-width="3"/>
+            <path d="M16 7.5C13.8 9.8 11.6 11.2 9.5 11.8" stroke="#C59B3B" stroke-width="2.8" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="memory-face memory-back">
