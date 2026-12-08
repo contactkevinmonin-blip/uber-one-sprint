@@ -27,7 +27,7 @@
 ## Livrable 02 — Plan d'action commercial, KPI & Calcul du ROI
 
 ### 1. Architecture du dispositif : Parcours d'entrée & Offre unique transparente
-1. **Onboarding & Quizz (15 sec, 3 questions) :** L'utilisateur sans commande découvre d'abord les avantages de base (0 € livraison, 5 % Uber Cash trajets), puis répond à 3 questions pour qualifier son persona.
+1. **Application dédiée Uber One & Quizz intégré (15 sec, 3 questions) :** Au lancement de l'app dédiée Uber One (écran d'ouverture premium), l'utilisateur accède directement à l'onglet **Offre** où il répond à 3 questions pour qualifier son persona.
 2. **Offre personnalisée au tarif unique transparent de 5,99 €/mois (ou 59,99 €/an, sans surcoût ni offre trompeuse) :**
    - **Uber One Flex** *(Curieux)* : 1 commande/mois sans minimum d'achat à 0 € de livraison + pause en 1 clic.
    - **Uber One Express / VIP** *(Gros mangeur)* : Livraison Prioritaire 19h–21h30 incluse + Garantie Zéro Friction (crédit Uber Cash auto si retard > 15 min) + accès anticipé restos/Courses.

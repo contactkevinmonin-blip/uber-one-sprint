@@ -124,6 +124,12 @@
 
 ---
 
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
+
+---
+
 #### Consigne 4.6 (Itération) — Classement mensuel du Memory (1er = 5 € sur la prochaine commande)
 - **Contexte :** Pour renforcer la rétention sur la durée du mois, ajout d'un classement mensuel dans l'onglet Jeu récompensant le 1er du mois par 5,00 € d'Uber Cash sur sa prochaine commande (coût fixe maîtrisé à 5 € pour 1 seul vainqueur/mois).
 - **Décision :** **VALIDÉ** (bouton `Classement (5 €)` + simulation en direct intégrée).
@@ -133,6 +139,12 @@
 #### Consigne 4.7 (Itération) — Restructuration finale des Slides 3, 4 et 5 sur Canva
 - **Contexte :** Réorganisation du deck final avant soutenance : Slide 3 (les 5 idées + Offre personnalisée avec Quizz), Slide 4 (Calcul du ROI & Utilisation du ROI), Slide 5 (Récapitulatif IA, prompts, mode `/design`, MCP Canva, GitHub et Vercel), Slide 6 (téléphone simulé interactif inchangé).
 - **Décision :** **VALIDÉ**.
+
+---
+
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
 
 ---
 
@@ -142,6 +154,12 @@
 
 ---
 
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
+
+---
+
 #### Consigne 4.6 (Itération) — Classement mensuel du Memory (1er = 5 € sur la prochaine commande)
 - **Contexte :** Pour renforcer la rétention sur la durée du mois, ajout d'un classement mensuel dans l'onglet Jeu récompensant le 1er du mois par 5,00 € d'Uber Cash sur sa prochaine commande (coût fixe maîtrisé à 5 € pour 1 seul vainqueur/mois).
 - **Décision :** **VALIDÉ** (bouton `Classement (5 €)` + simulation en direct intégrée).
@@ -151,6 +169,12 @@
 #### Consigne 4.7 (Itération) — Restructuration finale des Slides 3, 4 et 5 sur Canva
 - **Contexte :** Réorganisation du deck final avant soutenance : Slide 3 (les 5 idées + Offre personnalisée avec Quizz), Slide 4 (Calcul du ROI & Utilisation du ROI), Slide 5 (Récapitulatif IA, prompts, mode `/design`, MCP Canva, GitHub et Vercel), Slide 6 (téléphone simulé interactif inchangé).
 - **Décision :** **VALIDÉ**.
+
+---
+
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
 
 ---
 
@@ -162,6 +186,12 @@
 
 ---
 
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
+
+---
+
 #### Consigne 4.6 (Itération) — Classement mensuel du Memory (1er = 5 € sur la prochaine commande)
 - **Contexte :** Pour renforcer la rétention sur la durée du mois, ajout d'un classement mensuel dans l'onglet Jeu récompensant le 1er du mois par 5,00 € d'Uber Cash sur sa prochaine commande (coût fixe maîtrisé à 5 € pour 1 seul vainqueur/mois).
 - **Décision :** **VALIDÉ** (bouton `Classement (5 €)` + simulation en direct intégrée).
@@ -171,6 +201,12 @@
 #### Consigne 4.7 (Itération) — Restructuration finale des Slides 3, 4 et 5 sur Canva
 - **Contexte :** Réorganisation du deck final avant soutenance : Slide 3 (les 5 idées + Offre personnalisée avec Quizz), Slide 4 (Calcul du ROI & Utilisation du ROI), Slide 5 (Récapitulatif IA, prompts, mode `/design`, MCP Canva, GitHub et Vercel), Slide 6 (téléphone simulé interactif inchangé).
 - **Décision :** **VALIDÉ**.
+
+---
+
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
 
 ---
 
@@ -180,6 +216,12 @@
 
 ---
 
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
+
+---
+
 #### Consigne 4.6 (Itération) — Classement mensuel du Memory (1er = 5 € sur la prochaine commande)
 - **Contexte :** Pour renforcer la rétention sur la durée du mois, ajout d'un classement mensuel dans l'onglet Jeu récompensant le 1er du mois par 5,00 € d'Uber Cash sur sa prochaine commande (coût fixe maîtrisé à 5 € pour 1 seul vainqueur/mois).
 - **Décision :** **VALIDÉ** (bouton `Classement (5 €)` + simulation en direct intégrée).
@@ -189,6 +231,12 @@
 #### Consigne 4.7 (Itération) — Restructuration finale des Slides 3, 4 et 5 sur Canva
 - **Contexte :** Réorganisation du deck final avant soutenance : Slide 3 (les 5 idées + Offre personnalisée avec Quizz), Slide 4 (Calcul du ROI & Utilisation du ROI), Slide 5 (Récapitulatif IA, prompts, mode `/design`, MCP Canva, GitHub et Vercel), Slide 6 (téléphone simulé interactif inchangé).
 - **Décision :** **VALIDÉ**.
+
+---
+
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
 
 ---
 
@@ -243,6 +291,12 @@
 
 ---
 
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
+
+---
+
 #### Consigne 4.6 (Itération) — Classement mensuel du Memory (1er = 5 € sur la prochaine commande)
 - **Contexte :** Pour renforcer la rétention sur la durée du mois, ajout d'un classement mensuel dans l'onglet Jeu récompensant le 1er du mois par 5,00 € d'Uber Cash sur sa prochaine commande (coût fixe maîtrisé à 5 € pour 1 seul vainqueur/mois).
 - **Décision :** **VALIDÉ** (bouton `Classement (5 €)` + simulation en direct intégrée).
@@ -252,6 +306,12 @@
 #### Consigne 4.7 (Itération) — Restructuration finale des Slides 3, 4 et 5 sur Canva
 - **Contexte :** Réorganisation du deck final avant soutenance : Slide 3 (les 5 idées + Offre personnalisée avec Quizz), Slide 4 (Calcul du ROI & Utilisation du ROI), Slide 5 (Récapitulatif IA, prompts, mode `/design`, MCP Canva, GitHub et Vercel), Slide 6 (téléphone simulé interactif inchangé).
 - **Décision :** **VALIDÉ**.
+
+---
+
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
 
 ---
 
@@ -261,6 +321,12 @@
 
 ---
 
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
+
+---
+
 #### Consigne 4.6 (Itération) — Classement mensuel du Memory (1er = 5 € sur la prochaine commande)
 - **Contexte :** Pour renforcer la rétention sur la durée du mois, ajout d'un classement mensuel dans l'onglet Jeu récompensant le 1er du mois par 5,00 € d'Uber Cash sur sa prochaine commande (coût fixe maîtrisé à 5 € pour 1 seul vainqueur/mois).
 - **Décision :** **VALIDÉ** (bouton `Classement (5 €)` + simulation en direct intégrée).
@@ -270,3 +336,9 @@
 #### Consigne 4.7 (Itération) — Restructuration finale des Slides 3, 4 et 5 sur Canva
 - **Contexte :** Réorganisation du deck final avant soutenance : Slide 3 (les 5 idées + Offre personnalisée avec Quizz), Slide 4 (Calcul du ROI & Utilisation du ROI), Slide 5 (Récapitulatif IA, prompts, mode `/design`, MCP Canva, GitHub et Vercel), Slide 6 (téléphone simulé interactif inchangé).
 - **Décision :** **VALIDÉ**.
+
+---
+
+#### Consigne 4.8 (Itération) — Logos stack IA & détail des échecs/itérations sur Slide 5
+- **Contexte :** Pour prouver la maîtrise de l'IA et la traçabilité devant le jury, ajout des logos réels (**Gemini**, **Canva + MCP**, **GitHub**, **Vercel**) sur la Slide 5 et mise en avant explicite des pistes écartées (tarifs 6,99 €/8,99 € jugés moins clairs/éthiques, chevauchements Canva corrigés, refonte du design initial « trop IA »).
+- **Décision :** **VALIDÉ** (ensemble des 4 livrables finalisés et déployés).
