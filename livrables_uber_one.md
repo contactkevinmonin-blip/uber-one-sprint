@@ -50,19 +50,24 @@
 - **Taux de cross-sell** : % de membres *Trajet-only* effectuant leur 1re commande Eats ou Courses.
 - **LTV (Valeur Vie Client)** : marge nette cumulée par abonné sur 12 mois.
 
-### 4. Calcul du ROI (Simulation sur une cohorte de 10 000 abonnés à 5,99 €/mois)
-*Note méthodologique : les hypothèses de rétention ci-dessous sont des projections pédagogiques construites à partir des données réelles du brief (5,99 €/mois, amorti dès la 2e commande, dépense 3× supérieure des membres).*
+### 4. Calcul du ROI complet (Simulation sur une cohorte de 10 000 abonnés à 5,99 €/mois)
+*Note méthodologique : les hypothèses de rétention et d'usage ci-dessous sont des projections pédagogiques construites à partir des données réelles du brief (5,99 €/mois, amorti dès la 2e commande, dépense 3× supérieure des membres).*
 
 1. **Revenu de référence de la cohorte (à 5,99 €/mois) :**
-   - `10 000 abonnés × 5,99 € = 59 900 € / mois` de MRR initial (sans remise ni perte de marge).
-2. **Gain de rétention M1 → M2 grâce à la personnalisation & au suivi transparent :**
-   - Hypothèse prudente : amélioration de **+15 points** du taux de renouvellement au Mois 2 (ex. passage de 65 % à 80 %, soit **+1 500 abonnés retenus**).
-   - **MRR sauvé :** `1 500 × 5,99 € = +8 985 € / mois` d'abonnements récurrents, soit **+107 820 € sur 12 mois** (en supposant leur maintien sur l'année).
-3. **Effet levier « Command-to-Win » sur les commandes (LTV) & coût du Memory :**
-   - **Mécanique 1 commande = 1 jeton :** l'abonné gagne 1 jeton de jeu après chaque commande passée ; le jeu ne donne plus de partie gratuite sans action commerciale préalable.
-   - **Coût direct du Memory pour Uber : 0 €** (avantages produits dès 12 €–18 € d'achat co-financés par McDonald's, Burger King, KFC, Starbucks, Domino's, Sushi Shop).
-   - **Impact incrémental (hypothèse prudente) :** si **20 %** des 10 000 abonnés (`2 000 membres`) passent ne serait-ce que **+1 commande supplémentaire par mois** pour obtenir un jeton ou utiliser leur lot partenaire (avec une marge nette moyenne estimée à `3,50 €` par commande pour Uber), cela génère **`+2 000 commandes/mois` = `+7 000 € / mois` (`+84 000 € / an`)** de marge transactionnelle additionnelle, en plus des `+8 985 € / mois` de rétention d'abonnement (rappel brief : un membre dépense **3× plus** qu'un non-membre).
-   - **Total cumulé projeté (rétention + Command-to-Win) :** **`+15 985 € / mois`** soit **`+191 820 € / an`** pour 10 000 abonnés, sans brader l'abonnement.
+   - `10 000 abonnés × 5,99 € = 59 900 € / mois` de MRR initial (0 € de remise sur le prix de l'abonnement).
+2. **Gain Rétention M1 → M2 (Offre personnalisée + Quizz + Suivi ROI + Pause 1 clic) :**
+   - Hypothèse prudente : **+15 points** de renouvellement au Mois 2 (ex. de 65 % à 80 %, soit **+1 500 abonnés retenus**).
+   - **MRR sauvé :** `1 500 × 5,99 € = +8 985 € / mois` (**`+107 820 € / an`**).
+3. **Gain « Command-to-Win » (Jeu Memory : 1 commande = 1 jeton) :**
+   - Si **20 %** des membres (`2 000`) passent **+1 commande/mois** pour obtenir un jeton ou utiliser leur lot co-financé (marge nette estimée `3,50 €`/commande) : **`+7 000 € / mois`** (**`+84 000 € / an`**).
+4. **Gain « Uber One Assistant » (Agenda connecté : VTC + repas 1 tap) :**
+   - Si **15 %** des membres (`1 500`) connectent leur agenda et valident **+1 trajet VTC ou +1 déjeuner/mois** en 1 tap (marge nette estimée `3,00 €`/acte) : **`+4 500 € / mois`** (**`+54 000 € / an`**).
+5. **Coûts directs du dispositif :**
+   - Lots Memory par partie : **0 €** (co-financés par McDonald's, Burger King, KFC, Starbucks, Domino's, Sushi Shop dès 12 €–18 € d'achat).
+   - Récompense Classement mensuel : **`-5 € / mois`** (`-60 € / an` pour 1 seul vainqueur/mois en Uber Cash).
+   - Garanties Sérénité / Zéro Friction : créditées en **Uber Cash** (0 € de fuite de trésorerie, déclenche une commande suivante).
+6. **Total Net Projeté (Rétention + Command-to-Win + Assistant IA − Coût Classement) :**
+   - `8 985 € + 7 000 € + 4 500 € - 5 € =` **`+20 480 € / mois`** soit **`+245 760 € / an`** pour 10 000 abonnés (rappel brief : un membre dépense **3× plus** qu'un non-membre).
 
 ---
 
