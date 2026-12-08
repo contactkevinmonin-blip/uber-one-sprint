@@ -283,12 +283,18 @@
       <!-- VUE 4 : JEU MEMORY -->
       <section id="view-memory" class="view">
         <div class="pad" style="padding-bottom: 10px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
             <h2 style="font-size: 1.3rem;">Memory Partenaires</h2>
             <span class="tag-gold" id="memory-tokens-badge">1 jeton disponible</span>
           </div>
-          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px;">1 commande = 1 jeton de jeu. Retrouvez les 6 paires pour débloquer un avantage co-financé.</p>
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem;">
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px;">1 commande = 1 jeton. Le 1er du classement mensuel gagne 5 € sur sa prochaine commande.</p>
+
+          <div class="seg-control" style="grid-template-columns: 1fr 1fr; margin-bottom: 10px;">
+            <button class="persona-btn active" id="mem-tab-play" onclick="switchMemoryMode('play')">Grille de jeu</button>
+            <button class="persona-btn" id="mem-tab-rank" onclick="switchMemoryMode('rank')">Classement (5 €)</button>
+          </div>
+
+          <div id="memory-play-header" style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem;">
             <div>
               <strong id="memory-moves">0 coups</strong>
               <span style="color: var(--text-secondary); margin-left: 8px;" id="memory-pairs">0 / 6 paires</span>
@@ -297,22 +303,43 @@
           </div>
         </div>
 
-        <div class="memory-grid" id="memory-grid"></div>
+        <div id="memory-play-panel">
+          <div class="memory-grid" id="memory-grid"></div>
 
-        <div class="reward-banner hidden" id="memory-no-token-box" style="border-left-color: #000000; background-color: #F3F3F3;">
-          <strong style="display: block; font-size: 0.92rem; margin-bottom: 4px;">Plus de jeton disponible</strong>
-          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">Passez une commande Uber Eats pour gagner +1 jeton et débloquer une nouvelle partie.</p>
-          <button class="btn btn-primary" style="padding: 10px; font-size: 0.8rem;" onclick="switchView('dashboard')">Simuler une commande (+1 jeton)</button>
+          <div class="reward-banner hidden" id="memory-no-token-box" style="border-left-color: #000000; background-color: #F3F3F3;">
+            <strong style="display: block; font-size: 0.92rem; margin-bottom: 4px;">Plus de jeton disponible</strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">Passez une commande Uber One pour gagner +1 jeton et débloquer une nouvelle partie.</p>
+            <button class="btn btn-primary" style="padding: 10px; font-size: 0.8rem;" onclick="switchView('dashboard')">Simuler une commande (+1 jeton)</button>
+          </div>
+
+          <div class="reward-banner hidden" id="memory-reward-box">
+            <strong style="display: block; font-size: 0.92rem; margin-bottom: 4px;" id="reward-title"></strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;" id="reward-desc"></p>
+            <button class="btn btn-primary" style="padding: 10px; font-size: 0.8rem;" onclick="switchView('dashboard')">Activer sur mon compte</button>
+          </div>
+
+          <div style="padding: 4px 18px 18px;">
+            <p style="font-size: 0.75rem; color: var(--text-secondary);" id="memory-reward-intro">Terminez la grille pour débloquer votre avantage ciblé (co-financé à 0 € pour Uber).</p>
+          </div>
         </div>
 
-        <div class="reward-banner hidden" id="memory-reward-box">
-          <strong style="display: block; font-size: 0.92rem; margin-bottom: 4px;" id="reward-title"></strong>
-          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;" id="reward-desc"></p>
-          <button class="btn btn-primary" style="padding: 10px; font-size: 0.8rem;" onclick="switchView('dashboard')">Activer sur mon compte</button>
-        </div>
+        <div id="memory-rank-panel" style="display: none;">
+          <div style="margin: 0 18px 12px; padding: 12px 14px; border-radius: 10px; background-color: #000000; color: #FFFFFF;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <span style="font-size: 0.72rem; color: var(--uber-gold); font-weight: 700;">Récompense du mois</span>
+                <strong style="display: block; font-size: 0.95rem;">1er du classement : 5,00 € Uber Cash</strong>
+              </div>
+              <span class="tag-gold">Mois en cours</span>
+            </div>
+          </div>
 
-        <div style="padding: 4px 18px 18px;">
-          <p style="font-size: 0.75rem; color: var(--text-secondary);" id="memory-reward-intro">Terminez la grille pour débloquer votre avantage ciblé (co-financé à 0 € pour Uber).</p>
+          <div id="memory-leaderboard-list"></div>
+
+          <div class="pad" style="padding-top: 12px;">
+            <button class="btn btn-primary" id="sim-win-month-btn" onclick="simulateMonthlyWin()">Simuler victoire mensuelle (+5 € Uber Cash)</button>
+            <p id="sim-win-msg" style="font-size: 0.78rem; color: #047840; font-weight: 600; margin-top: 8px; display: none;"></p>
+          </div>
         </div>
       </section>
     </main>

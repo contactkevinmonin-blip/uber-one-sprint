@@ -158,6 +158,15 @@ const state = {
   quizScores: { curieux: 0, gros: 0, rationnel: 0, trajet: 0 },
   savings: 4.80,
   gameTokens: 1, // 1 jeton offert au depart pour tester, puis +1 par commande
+  userBestMoves: 9,
+  monthlyWinClaimed: false,
+  leaderboard: [
+    { name: 'Camille D.', moves: 7, isUser: false },
+    { name: 'Lucas M.', moves: 8, isUser: false },
+    { name: 'Vous', moves: 9, isUser: true },
+    { name: 'Sarah K.', moves: 10, isUser: false },
+    { name: 'Thomas R.', moves: 12, isUser: false }
+  ],
   memory: { cards: [], flipped: [], matchedCount: 0, moves: 0, locked: false, active: true }
 };
 
@@ -370,6 +379,16 @@ function resetSimulation() {
   state.savings = 4.80;
   state.activePrice = 5.99;
   state.gameTokens = 1;
+  state.monthlyWinClaimed = false;
+  const userRow = state.leaderboard.find(r => r.isUser);
+  if (userRow) userRow.moves = 9;
+  const btn = document.getElementById('sim-win-month-btn');
+  const msg = document.getElementById('sim-win-msg');
+  if (btn) {
+    btn.textContent = 'Simuler victoire mensuelle (+5 € Uber Cash)';
+    btn.disabled = false;
+  }
+  if (msg) msg.style.display = 'none';
   updateTokenUI();
   renderDashboard();
 }
@@ -457,6 +476,7 @@ function flipCard(index) {
       if (m.matchedCount === 6) {
         state.gameTokens = Math.max(0, state.gameTokens - 1);
         m.active = false;
+        updateUserScore(m.moves);
         updateTokenUI();
         renderMemoryReward();
       }
@@ -477,6 +497,66 @@ function renderMemoryReward() {
   document.getElementById('reward-title').textContent = p.memoryReward.title;
   document.getElementById('reward-desc').textContent = p.memoryReward.desc;
   document.getElementById('memory-reward-box').classList.remove('hidden');
+}
+
+// Classement mensuel du jeu Memory (1er = 5 € sur la prochaine commande)
+function switchMemoryMode(mode) {
+  const isPlay = mode === 'play';
+  document.getElementById('mem-tab-play').classList.toggle('active', isPlay);
+  document.getElementById('mem-tab-rank').classList.toggle('active', !isPlay);
+  document.getElementById('memory-play-header').style.display = isPlay ? 'flex' : 'none';
+  document.getElementById('memory-play-panel').style.display = isPlay ? 'block' : 'none';
+  document.getElementById('memory-rank-panel').style.display = isPlay ? 'none' : 'block';
+  if (!isPlay) renderLeaderboard();
+}
+
+function updateUserScore(moves) {
+  const userRow = state.leaderboard.find(r => r.isUser);
+  if (userRow && moves < userRow.moves) {
+    userRow.moves = moves;
+    state.userBestMoves = moves;
+  }
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  const listEl = document.getElementById('memory-leaderboard-list');
+  if (!listEl) return;
+
+  const sorted = [...state.leaderboard].sort((a, b) => a.moves - b.moves);
+  listEl.innerHTML = sorted.map((row, idx) => `
+    <div class="agenda-row" style="${row.isUser ? 'background-color: #FAF5E8;' : ''}">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <strong style="font-family: var(--font-display); width: 22px; color: ${idx === 0 ? '#C59B3B' : '#5E5E5E'};">#${idx + 1}</strong>
+        <strong style="font-size: 0.88rem;">${row.name}</strong>
+      </div>
+      <span style="font-size: 0.8rem; font-weight: 600; color: ${idx === 0 ? '#047840' : '#5E5E5E'};">
+        ${row.moves} coups ${idx === 0 ? '(+5 €)' : ''}
+      </span>
+    </div>
+  `).join('');
+}
+
+function simulateMonthlyWin() {
+  const userRow = state.leaderboard.find(r => r.isUser);
+  if (userRow) userRow.moves = 6;
+  if (!state.monthlyWinClaimed) {
+    state.monthlyWinClaimed = true;
+    state.savings += 5.00;
+    renderDashboard();
+  }
+  renderLeaderboard();
+
+  const btn = document.getElementById('sim-win-month-btn');
+  const msg = document.getElementById('sim-win-msg');
+  if (btn) {
+    btn.textContent = '1er du mois : 5,00 € crédités';
+    btn.disabled = true;
+  }
+  if (msg) {
+    msg.textContent = '5,00 € ajoutés sur votre prochaine commande (visible dans Suivi).';
+    msg.style.display = 'block';
+  }
 }
 
 // Uber One Assistant (Permission Calendrier iOS + Réglages + Import .ics + Commande 1 tap)
