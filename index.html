@@ -192,21 +192,21 @@
         <div id="assistant-connect-panel" class="pad">
           <h3 style="font-size: 1.05rem; margin-bottom: 6px;">Connectez votre agenda</h3>
           <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;">
-            Autorisez Uber Eats à lire vos créneaux (Apple Calendar / Google Calendar) pour détecter vos RDV et pauses déjeuner. Aucune commande n'est passée sans votre validation.
+            Autorisez Uber One à lire vos créneaux (Apple Calendar / Google Calendar) pour détecter vos RDV et pauses déjeuner. Aucune commande n'est passée sans votre validation.
           </p>
           <button class="btn btn-primary" onclick="requestCalendarPermission()">Autoriser l'accès au calendrier</button>
-          <button class="btn btn-subtle" style="margin-top: 8px;" onclick="openAssistantSettings()">Ouvrir Réglages &gt; Uber Eats</button>
+          <button class="btn btn-subtle" style="margin-top: 8px;" onclick="openAssistantSettings()">Ouvrir Réglages &gt; Uber One</button>
         </div>
 
         <!-- ETAT 2 : ECRAN REGLAGES SYSTEME TELEPHONE -->
         <div id="assistant-settings-panel" style="display: none; background-color: #F2F2F7; min-height: 460px;">
           <div style="padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; background-color: #FFFFFF; border-bottom: 1px solid var(--divider);">
             <button onclick="closeAssistantSettings()" style="background: none; border: none; color: #007AFF; font-weight: 600; font-size: 0.85rem; cursor: pointer;">Retour</button>
-            <strong style="font-size: 0.9rem;">Réglages : Uber Eats</strong>
+            <strong style="font-size: 0.9rem;">Réglages : Uber One</strong>
             <span style="width: 44px;"></span>
           </div>
 
-          <div style="padding: 18px 16px 8px; font-size: 0.72rem; font-weight: 700; color: #6E6E73;">AUTORISER UBER EATS À ACCÉDER À</div>
+          <div style="padding: 18px 16px 8px; font-size: 0.72rem; font-weight: 700; color: #6E6E73;">AUTORISER UBER ONE À ACCÉDER À</div>
           <div class="ios-settings-row">
             <div>
               <strong style="font-size: 0.9rem; display: block;">Calendrier (Lecture seule)</strong>
@@ -344,7 +344,7 @@
     <div class="ios-modal-backdrop hidden" id="ios-calendar-modal" role="dialog" aria-modal="true">
       <div class="ios-alert">
         <div class="ios-alert-body">
-          <h4>« Uber Eats » souhaite accéder à votre calendrier</h4>
+          <h4>« Uber One » souhaite accéder à votre calendrier</h4>
           <p>Permet à Uber One Assistant de planifier vos trajets VTC et repas 30 min avant vos créneaux.</p>
         </div>
         <div class="ios-alert-actions">
