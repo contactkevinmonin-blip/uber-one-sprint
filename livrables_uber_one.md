@@ -1,5 +1,6 @@
 # Livrables IA Sprint — Cellule Rétention Uber One
 **Projet :** Fidélisation Adaptative Uber One (Rocket School × Uber One)  
+**Équipe :** Sachat Broquet & Kevin Monin  
 **Problématique :** Comment défendre le renouvellement de l'abonné Uber One et faire grimper son usage (valeur perçue et LTV), sans brader l'abonnement ni casser la marge ?  
 **Autorisation spéciale :** Traitement des **4 personas** via un dispositif adaptatif unifié.
 

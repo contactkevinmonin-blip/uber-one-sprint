@@ -1,5 +1,5 @@
 # Note IA Sprint — Uber One : Fidélisation Adaptative
-**Équipe / Projet :** Cellule Rétention Uber One  
+**Équipe / Projet :** Sachat Broquet & Kevin Monin — Cellule Rétention Uber One  
 **Outils utilisés :** Gemini (IA Générative), Mode `/design` (34 règles anti-IA), MCP Canva & API Canva Connect, HTML/CSS/JS, GitHub, Vercel  
 **Règle d'or du brief :** Défendre le renouvellement et faire grimper l'usage (LTV) **sans brader l'abonnement ni casser la marge**.
 
