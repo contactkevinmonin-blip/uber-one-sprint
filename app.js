@@ -593,8 +593,6 @@ function closeSplash() {
   if (splash) splash.classList.add('hide');
 }
 
-setTimeout(closeSplash, 2600);
-
 if (new URLSearchParams(window.location.search).get('embed') === '1') {
   document.body.classList.add('embed-mode');
 }
